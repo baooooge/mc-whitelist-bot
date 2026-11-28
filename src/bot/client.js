@@ -28,18 +28,7 @@ function createDiscordClient() {
   return client;
 }
 
-const loginQueues = new WeakMap();
-
-async function performLogin(client, token, timeoutMs) {
-  const cleanToken = String(token || '').trim();
-  if (!cleanToken) {
-    throw new Error('DISCORD_TOKEN 為空。');
-  }
-
-  if (client.isReady() || client.token) {
-    await client.destroy();
-  }
-
+function awaitClientReady(client, cleanToken, timeoutMs) {
   return new Promise((resolve, reject) => {
     let settled = false;
 
@@ -64,7 +53,7 @@ async function performLogin(client, token, timeoutMs) {
 
     client.once(Events.ClientReady, onReady);
 
-    client.login(cleanToken).catch(err => {
+    Promise.resolve(client.login(cleanToken)).catch(err => {
       if (settled) return;
       settled = true;
       cleanup();
@@ -73,15 +62,8 @@ async function performLogin(client, token, timeoutMs) {
   });
 }
 
-function loginBot(client, token, timeoutMs = 15000) {
-  const prev = loginQueues.get(client) || Promise.resolve();
-  const next = prev.catch(() => {}).then(() => performLogin(client, token, timeoutMs));
-  loginQueues.set(client, next);
-  return next;
-}
-
 async function deployApplyPanel(client) {
-  if (!client.isReady()) {
+  if (!client || !client.isReady()) {
     throw new Error('Bot is offline. Please check DISCORD_TOKEN.');
   }
 
@@ -100,8 +82,70 @@ async function deployApplyPanel(client) {
   return { success: true, channelName: channel.name };
 }
 
+function createBotManager({ createClientFn = createDiscordClient, onClientCreated } = {}) {
+  let currentClient = null;
+  let currentToken = '';
+  let queue = Promise.resolve();
+
+  function login(token, timeoutMs = 15000) {
+    const task = queue.catch(() => {}).then(async () => {
+      const cleanToken = String(token || '').trim();
+      if (!cleanToken) {
+        throw new Error('DISCORD_TOKEN 為空。');
+      }
+
+      if (currentClient && currentClient.isReady() && currentToken === cleanToken) {
+        return currentClient;
+      }
+
+      if (currentClient) {
+        await Promise.resolve(currentClient.destroy()).catch(() => {});
+        currentClient = null;
+        currentToken = '';
+      }
+
+      const nextClient = createClientFn();
+      if (typeof onClientCreated === 'function') {
+        onClientCreated(nextClient);
+      }
+
+      try {
+        await awaitClientReady(nextClient, cleanToken, timeoutMs);
+        currentClient = nextClient;
+        currentToken = cleanToken;
+        return nextClient;
+      } catch (err) {
+        await Promise.resolve(nextClient.destroy()).catch(() => {});
+        currentClient = null;
+        currentToken = '';
+        throw err;
+      }
+    });
+
+    queue = task;
+    return task;
+  }
+
+  async function destroy() {
+    if (currentClient) {
+      await Promise.resolve(currentClient.destroy()).catch(() => {});
+      currentClient = null;
+      currentToken = '';
+    }
+  }
+
+  return {
+    getClient: () => currentClient,
+    isOnline: () => Boolean(currentClient && currentClient.isReady()),
+    getTag: () => (currentClient && currentClient.user ? formatUserTag(currentClient.user) : null),
+    login,
+    deployApplyPanel: () => deployApplyPanel(currentClient),
+    destroy
+  };
+}
+
 module.exports = {
   createDiscordClient,
-  loginBot,
+  createBotManager,
   deployApplyPanel
 };

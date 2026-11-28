@@ -1791,6 +1791,40 @@
     let currentUsername = "";
     let lastBotState = { botOnline: false, botTag: null };
     let toastTimer = null;
+    let botPollTimer = null;
+
+    function stopBotStatusPolling() {
+      if (botPollTimer) {
+        clearTimeout(botPollTimer);
+        botPollTimer = null;
+      }
+    }
+
+    function scheduleBotStatusPolling(retriesLeft = 5) {
+      stopBotStatusPolling();
+      if (retriesLeft <= 0) return;
+      botPollTimer = setTimeout(async () => {
+        try {
+          const res = await fetch('/api/bot/status');
+          if (res.status === 401) {
+            stopBotStatusPolling();
+            await initApp();
+            return;
+          }
+          if (res.ok) {
+            const data = await res.json();
+            updateBotStatusBadge(data.botOnline, data.botTag);
+            if (data.botOnline) {
+              stopBotStatusPolling();
+              return;
+            }
+          }
+        } catch {
+          // ignore transient network errors during poll
+        }
+        scheduleBotStatusPolling(retriesLeft - 1);
+      }, 3000);
+    }
 
     function toggleVisibility(inputId) {
       const el = document.getElementById(inputId);
@@ -1916,6 +1950,7 @@
     }
 
     function showAuthGate(mode) {
+      stopBotStatusPolling();
       document.getElementById('appShell').classList.remove('active');
       document.getElementById('authGate').classList.add('active');
       const setupForm = document.getElementById('setupForm');
@@ -2123,6 +2158,11 @@
         }
 
         updateBotStatusBadge(data.botOnline, data.botTag);
+        if (!data.botOnline) {
+          scheduleBotStatusPolling(5);
+        } else {
+          stopBotStatusPolling();
+        }
 
         ENV_KEYS.forEach(k => {
           const el = document.getElementById(`env_${k}`);

@@ -25,6 +25,9 @@ const {
   serializeEnv
 } = require('../src/config');
 const { createSessionStore } = require('../src/store/sessionStore');
+const { EventEmitter } = require('events');
+const { Events } = require('discord.js');
+const { createBotManager } = require('../src/bot/client');
 const { buildReviewPanelMessage, buildAdminReviewMessage, buildAnswerFields } = require('../src/bot/embeds');
 const { safeDecode, isReviewAlreadyProcessed, encodeBoundedModalId } = require('../src/bot/interactions');
 const { sendMcsmCommand, dispatchWhitelist } = require('../src/services/mcsm');
@@ -214,6 +217,61 @@ test('Embed builders obey Discord field and customId limits', () => {
   assert.equal(isReviewAlreadyProcessed({ components: [], embeds: [] }), true);
   assert.equal(isReviewAlreadyProcessed({ components: [{}], embeds: [{ fields: [{ name: '審核結果', value: 'x' }] }] }), true);
   assert.equal(isReviewAlreadyProcessed({ components: [{}], embeds: [{ fields: [{ name: '遊戲 ID', value: 'Steve' }] }] }), false);
+});
+
+test('BotManager avoids reusing destroyed discord.js Client across token changes', async () => {
+  const created = [];
+  const attached = [];
+
+  function makeFakeClient(idx) {
+    const emitter = new EventEmitter();
+    let ready = false;
+    let destroyed = false;
+    const fake = {
+      idx,
+      user: null,
+      once: emitter.once.bind(emitter),
+      off: emitter.off.bind(emitter),
+      isReady: () => ready && !destroyed,
+      login: async () => {
+        ready = true;
+        fake.user = { username: `Bot${idx}`, discriminator: '0' };
+        queueMicrotask(() => emitter.emit(Events.ClientReady, fake));
+      },
+      destroy: async () => {
+        destroyed = true;
+        ready = false;
+      }
+    };
+    created.push(fake);
+    return fake;
+  }
+
+  const manager = createBotManager({
+    createClientFn: () => makeFakeClient(created.length + 1),
+    onClientCreated: c => attached.push(c.idx)
+  });
+
+  const c1 = await manager.login('token-1');
+  assert.equal(c1.idx, 1);
+  assert.equal(manager.isOnline(), true);
+  assert.equal(manager.getTag(), 'Bot1');
+  assert.deepEqual(attached, [1]);
+
+  // Same token while online is a no-op (does not destroy Client #1)
+  const c1Again = await manager.login('  token-1  ');
+  assert.equal(c1Again, c1);
+  assert.equal(created.length, 1);
+  assert.equal(manager.isOnline(), true);
+
+  // New token destroys Client #1 and creates a brand-new Client #2
+  const c2 = await manager.login('token-2');
+  assert.equal(c2.idx, 2);
+  assert.equal(created.length, 2);
+  assert.equal(c1.isReady(), false);
+  assert.equal(c2.isReady(), true);
+  assert.equal(manager.getTag(), 'Bot2');
+  assert.deepEqual(attached, [1, 2]);
 });
 
 test('MCSManager command verification and instance routing', async () => {

@@ -15,11 +15,23 @@ const { syncHeadersToGas } = require('../services/gas');
 const { formatUserTag } = require('../utils/minecraft');
 const { createAuthManager } = require('./auth');
 
-function createWebServer({ client, loginBot, deployApplyPanel, runningPort, runningHost, authFilePath, authManager } = {}) {
+function createWebServer({ botManager, client, loginBot, deployApplyPanel, runningPort, runningHost, authFilePath, authManager } = {}) {
   const app = express();
   const activePort = Number(runningPort || process.env.PORT) || 3000;
   const activeHost = String(runningHost || process.env.HOST || '127.0.0.1').trim() || '127.0.0.1';
   const auth = authManager || createAuthManager({ filePath: authFilePath });
+
+  const getBotOnline = () => (botManager ? botManager.isOnline() : Boolean(client && client.isReady()));
+  const getBotTag = () => (botManager ? botManager.getTag() : (client && client.user ? formatUserTag(client.user) : null));
+  const triggerLogin = token => {
+    if (botManager) return botManager.login(token);
+    if (client && loginBot) return loginBot(client, token);
+    return Promise.resolve();
+  };
+  const triggerDeployPanel = () => {
+    if (botManager) return botManager.deployApplyPanel();
+    return deployApplyPanel(client);
+  };
 
   app.locals.auth = auth;
 
@@ -131,13 +143,20 @@ function createWebServer({ client, loginBot, deployApplyPanel, runningPort, runn
     return res.json({ status: 'success', username: result.username });
   });
 
+  app.get('/api/bot/status', requireAuth, (req, res) => {
+    res.json({
+      botOnline: getBotOnline(),
+      botTag: getBotTag()
+    });
+  });
+
   app.get('/api/settings', requireAuth, (req, res) => {
     const envData = parseEnvFile();
     res.json({
       config: getConfig(),
       env: envData,
-      botOnline: Boolean(client && client.isReady()),
-      botTag: client && client.user ? formatUserTag(client.user) : null,
+      botOnline: getBotOnline(),
+      botTag: getBotTag(),
       host: String(process.env.HOST || '127.0.0.1').trim() || '127.0.0.1',
       port: activePort,
       authEnabled: auth.isInitialized(),
@@ -161,7 +180,7 @@ function createWebServer({ client, loginBot, deployApplyPanel, runningPort, runn
         saveConfig(validation.normalized);
       }
 
-      const prevToken = String(process.env.DISCORD_TOKEN || '');
+      const prevToken = String(process.env.DISCORD_TOKEN || '').trim();
       const prevPort = String(activePort);
       const prevHost = activeHost;
 
@@ -188,11 +207,11 @@ function createWebServer({ client, loginBot, deployApplyPanel, runningPort, runn
 
       let loginError = null;
       const incomingToken = String(newEnv?.DISCORD_TOKEN ?? process.env.DISCORD_TOKEN ?? '').trim();
-      if (client && loginBot && incomingToken) {
+      if ((botManager || (client && loginBot)) && incomingToken) {
         const tokenChanged = newEnv?.DISCORD_TOKEN !== undefined && incomingToken !== prevToken;
-        if (!client.isReady() || tokenChanged) {
+        if (!getBotOnline() || tokenChanged) {
           try {
-            await loginBot(client, incomingToken);
+            await triggerLogin(incomingToken);
           } catch (err) {
             loginError = err?.message || 'Discord 登入失敗';
             console.error('[Discord Error]', loginError);
@@ -201,9 +220,9 @@ function createWebServer({ client, loginBot, deployApplyPanel, runningPort, runn
       }
 
       let panelResult = null;
-      if (autoDeployPanel === true && client && deployApplyPanel && client.isReady() && process.env.APPLY_PANEL_CHANNEL_ID) {
+      if (autoDeployPanel === true && getBotOnline() && process.env.APPLY_PANEL_CHANNEL_ID) {
         try {
-          panelResult = await deployApplyPanel(client);
+          panelResult = await triggerDeployPanel();
         } catch (pErr) {
           panelResult = { error: pErr.message };
         }
@@ -211,8 +230,8 @@ function createWebServer({ client, loginBot, deployApplyPanel, runningPort, runn
 
       res.json({
         status: 'success',
-        botOnline: Boolean(client && client.isReady()),
-        botTag: client && client.user ? formatUserTag(client.user) : null,
+        botOnline: getBotOnline(),
+        botTag: getBotTag(),
         loginError,
         panelResult,
         portChanged,
@@ -226,7 +245,7 @@ function createWebServer({ client, loginBot, deployApplyPanel, runningPort, runn
 
   app.post('/api/send-panel', requireAuth, async (req, res) => {
     try {
-      const result = await deployApplyPanel(client);
+      const result = await triggerDeployPanel();
       res.json({ status: 'success', result });
     } catch (err) {
       res.status(400).json({ status: 'error', message: err.message });
