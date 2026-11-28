@@ -1,15 +1,17 @@
 {
   "name": "mc-whitelist-bot",
-  "version": "1.0.0",
-  "description": "Discord Whitelist Bot with Web Control Panel for Minecraft Servers",
+  "version": "2.2.0",
+  "description": "Enterprise modular Discord whitelist bot with Web GUI for Minecraft servers",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "node --test"
   },
   "dependencies": {
     "discord.js": "^14.16.3",
     "dotenv": "^16.4.5",
     "express": "^4.21.0"
   },
+  "author": "BaoGe",
   "license": "MIT"
 }

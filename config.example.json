@@ -6,7 +6,7 @@
   "requireBedrockPrefix": true,
   "bedrockCommandTemplate": "whitelist add {name}",
   "javaCommandTemplate": "whitelist add {name}",
-  "embedColor": "#5865F2",
+  "embedColor": "#f8fafc",
   "instances": [
     {
       "name": "Main Server",
@@ -18,7 +18,7 @@
   "questions": [
     {
       "id": "mcId",
-      "text": "Minecraft ID"
+      "text": "Minecraft 遊戲 ID"
     },
     {
       "id": "experience",
@@ -26,7 +26,7 @@
     },
     {
       "id": "rules",
-      "text": "是否已閱讀並同意遵守伺服器管理規範？"
+      "text": "是否已閱讀並同意遵守本伺服器管理規範？"
     }
   ]
 }

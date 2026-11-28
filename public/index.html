@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minecraft Whitelist Control Center</title>
-  <link rel="icon" href="favicon.png" type="image/png">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Seric+TC:wght@400;700;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <title>Minecraft Whitelist Control Center | byBaoGe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cpath d='M18 20h28v24H18z' fill='%2322c55e'/%3E%3Cpath d='M24 26h6v6h-6zm10 0h6v6h-6zm-7 8h10v6H27z' fill='%2309090b'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
   <script>
@@ -588,12 +588,196 @@
       color: var(--text-main);
     }
 
+    .footer-author {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
     .footer-copyright {
       font-family: 'Montserrat', sans-serif;
       font-size: 0.8rem;
       color: var(--text-muted);
       font-weight: 700;
       letter-spacing: 0.5px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.2s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      padding: 36px;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      transform: scale(0.95);
+      transition: 0.25s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-content h3 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .modal-content p {
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .modal-close-btn {
+      background: var(--bg-base);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 10px 20px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      border-radius: 8px;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--accent);
+      color: var(--accent-invert);
+    }
+
+    .auth-gate {
+      min-height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg-base);
+    }
+
+    .auth-gate.active {
+      display: flex;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .auth-card-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .auth-card-desc {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .auth-error {
+      display: none;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .auth-error.show {
+      display: block;
+    }
+
+    .btn-auth-submit {
+      width: 100%;
+      justify-content: center;
+      padding: 11px 18px;
+      margin-top: 4px;
+    }
+
+    .user-pill {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .user-pill:hover {
+      border-color: var(--border-focus);
+      background: var(--bg-card-hover);
+    }
+
+    #appShell {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    #appShell.active {
+      display: flex;
     }
 
     @media (max-width: 860px) {
@@ -606,10 +790,91 @@
 </head>
 <body>
 
+  <div id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-card-top">
+        <span class="nav-brand" style="font-size: 1.05rem;">
+          byBaoGe <span>CONTROL</span>
+        </span>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <select id="authLangSelect" class="lang-select" onchange="changeLanguage(this.value)">
+            <option value="zh-TW">繁體中文</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+          <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+            <i class="fas fa-moon" id="authThemeIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <form id="setupForm" class="auth-form" onsubmit="handleSetupSubmit(event)" style="display: none;">
+        <div>
+          <div class="auth-card-title">
+            <i class="fas fa-user-shield"></i>
+            <span data-i18n="setupTitle">建立管理員帳號</span>
+          </div>
+          <p class="auth-card-desc" data-i18n="setupDesc">首次連線請設定控制台的管理員帳號與密碼（密碼至少 6 個字元），未來登入皆需使用此組帳密。</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="authUsernameLabel">管理員帳號</label>
+          <input type="text" id="setupUsername" class="form-input" autocomplete="username" required minlength="2" maxlength="32" placeholder="admin">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="authPasswordLabel">密碼</label>
+          <div class="input-password-wrap">
+            <input type="password" id="setupPassword" class="form-input" autocomplete="new-password" required minlength="6" maxlength="128">
+            <button type="button" class="btn-toggle-eye" onclick="toggleVisibility('setupPassword')"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="authConfirmPasswordLabel">確認密碼</label>
+          <div class="input-password-wrap">
+            <input type="password" id="setupConfirmPassword" class="form-input" autocomplete="new-password" required minlength="6" maxlength="128">
+            <button type="button" class="btn-toggle-eye" onclick="toggleVisibility('setupConfirmPassword')"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div id="setupError" class="auth-error"></div>
+        <button type="submit" class="btn-save btn-auth-submit">
+          <i class="fas fa-check"></i>
+          <span data-i18n="setupSubmit">建立帳號並進入控制台</span>
+        </button>
+      </form>
+
+      <form id="loginForm" class="auth-form" onsubmit="handleLoginSubmit(event)" style="display: none;">
+        <div>
+          <div class="auth-card-title">
+            <i class="fas fa-lock"></i>
+            <span data-i18n="loginTitle">管理員登入</span>
+          </div>
+          <p class="auth-card-desc" data-i18n="loginDesc">請輸入控制台管理員帳號與密碼以檢視或修改設定。</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="authUsernameLabel">管理員帳號</label>
+          <input type="text" id="loginUsername" class="form-input" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="authPasswordLabel">密碼</label>
+          <div class="input-password-wrap">
+            <input type="password" id="loginPassword" class="form-input" autocomplete="current-password" required>
+            <button type="button" class="btn-toggle-eye" onclick="toggleVisibility('loginPassword')"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div id="loginError" class="auth-error"></div>
+        <button type="submit" class="btn-save btn-auth-submit">
+          <i class="fas fa-sign-in-alt"></i>
+          <span data-i18n="loginSubmit">登入控制台</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="appShell">
   <nav class="navbar">
     <div class="nav-brand-wrap">
       <a href="#" class="nav-brand">
-        WHITELIST BOT <span>CONTROL CENTER</span>
+        byBaoGe <span>WHITELIST BOT</span>
       </a>
       <div class="bot-status-badge">
         <span class="status-dot" id="statusDot"></span>
@@ -629,12 +894,21 @@
         <i class="fas fa-moon" id="themeIcon"></i>
       </button>
 
+      <button type="button" class="user-pill" onclick="openAccountModal()" id="accountBtn">
+        <i class="fas fa-user-cog"></i>
+        <span id="navUsername">admin</span>
+      </button>
+
+      <button type="button" class="theme-toggle-btn" onclick="logoutNow()" id="logoutBtn" title="登出" aria-label="Logout">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+
       <button class="btn-deploy-panel" onclick="deployPanelNow()">
         <i class="fas fa-paper-plane text-primary"></i>
         <span data-i18n="deployBtn">發布申請面板</span>
       </button>
 
-      <button class="btn-save" onclick="saveConfig(true)">
+      <button class="btn-save" onclick="saveConfig(false)">
         <i class="fas fa-check"></i>
         <span data-i18n="saveBtn">儲存設定</span>
       </button>
@@ -717,6 +991,12 @@
             <input type="text" id="env_PORT" class="form-input" placeholder="3000">
             <span class="form-text" data-i18n="portHelp">本控制台運行的端口（預設 3000）</span>
           </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="hostLabel">監聽位址 (HOST)</label>
+            <input type="text" id="env_HOST" class="form-input" placeholder="127.0.0.1">
+            <span class="form-text" data-i18n="hostHelp">預設僅限本機 127.0.0.1；若設為 0.0.0.0 也可透過帳號密碼保護存取</span>
+          </div>
         </div>
       </div>
 
@@ -765,7 +1045,7 @@
         <div class="form-grid-3">
           <div class="form-group">
             <label class="form-label" data-i18n="serverNameLabel">伺服器名稱</label>
-            <input type="text" id="serverName" class="form-input" placeholder="Minecraft Community">
+            <input type="text" id="serverName" class="form-input" placeholder="My Minecraft Community">
             <span class="form-text" data-i18n="serverNameHelp">顯示於 Discord 卡片與通知標題</span>
           </div>
 
@@ -783,7 +1063,7 @@
             <label class="form-label" data-i18n="embedColorLabel">卡片主題色</label>
             <div class="color-picker-wrap">
               <input type="color" id="embedColor" class="color-picker-input" oninput="updateHexText(this.value)">
-              <span id="colorHexText" class="color-hex-text">#5865F2</span>
+              <span id="colorHexText" class="color-hex-text">#F8FAFC</span>
             </div>
             <span class="form-text" data-i18n="embedColorHelp">Embed 卡片側邊顏色</span>
           </div>
@@ -829,10 +1109,16 @@
             <i class="fas fa-list-check"></i>
             <span data-i18n="questionsHeader">自訂問卷題目</span>
           </span>
-          <button class="btn-outline-action" onclick="addQuestionRow()">
-            <i class="fas fa-plus"></i>
-            <span data-i18n="addQuestionBtn">新增題目</span>
-          </button>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-outline-action" onclick="syncHeadersNow()">
+              <i class="fas fa-table"></i>
+              <span data-i18n="syncHeadersBtn">同步試算表欄位</span>
+            </button>
+            <button class="btn-outline-action" onclick="addQuestionRow()">
+              <i class="fas fa-plus"></i>
+              <span data-i18n="addQuestionBtn">新增題目</span>
+            </button>
+          </div>
         </div>
         <p class="card-desc" data-i18n="questionDesc">第 1 題固定由系統依據玩家版本動態引導；下方題目為第 2 題開始之問卷內容，可自由增減修改。</p>
         <div id="questionContainer" class="dynamic-list"></div>
@@ -847,14 +1133,14 @@
         </div>
         <p data-i18n="step1Desc">部署本系統前請確認已具備以下前置項目：</p>
         <ol>
-          <li data-i18n="step1Point1">Node.js：版本需求 v18.x 或 v20.x+。</li>
-          <li data-i18n="step1Point2">MCSManager 面板：v9 / v10，並已在「使用者管理」生成 API Key。</li>
+          <li data-i18n="step1Point1"><strong>Node.js</strong>：版本需求 <code>v18.x</code> 或 <code>v20.x+</code>。</li>
+          <li data-i18n="step1Point2"><strong>MCSManager 面板</strong>：v9 / v10，並已在「使用者管理」生成 API Key。</li>
           <li>
             <strong data-i18n="step1Point3Title">Minecraft 伺服器核心支援</strong>：
             <ul>
-              <li data-i18n="step1Point3Sub1">純基岩版服 (BDS)：原裝 Bedrock Dedicated Server、Nukkit 或 PocketMine。</li>
-              <li data-i18n="step1Point3Sub2">純 Java 服：Vanilla、Paper、Purpur、Fabric 或 Forge。</li>
-              <li data-i18n="step1Point3Sub3">雙端互通服：Paper / Fabric 搭配安裝 Geyser 與 Floodgate。</li>
+              <li data-i18n="step1Point3Sub1"><strong>純基岩版服 (BDS)</strong>：原裝 Bedrock Dedicated Server、Nukkit 或 PocketMine。</li>
+              <li data-i18n="step1Point3Sub2"><strong>純 Java 服</strong>：Vanilla、Paper、Purpur、Fabric 或 Forge。</li>
+              <li data-i18n="step1Point3Sub3"><strong>雙端互通服</strong>：Paper / Fabric 搭配安裝 <strong>Geyser</strong> 與 <strong>Floodgate</strong>。</li>
             </ul>
           </li>
         </ol>
@@ -867,9 +1153,9 @@
         </div>
         <p data-i18n="step2Desc">前往 Discord Developer Portal 建立 Application 並進入 Bot 標籤頁：</p>
         <ol>
-          <li data-i18n="step2Point1">開啟特權意圖 (Privileged Gateway Intents)：請將 PRESENCE INTENT、SERVER MEMBERS INTENT、MESSAGE CONTENT INTENT 全部勾選開啟。</li>
-          <li data-i18n="step2Point2">邀請機器人：OAuth2 範圍勾選 bot，權限給予 Administrator 或管理頻道/身分組/暱稱等權限。</li>
-          <li data-i18n="step2Point3">身分組順序：在 Discord 伺服器身分組清單中，務必將機器人的身分組拖曳至「已驗證」身分組之上。</li>
+          <li data-i18n="step2Point1"><strong>開啟特權意圖 (Privileged Gateway Intents)</strong>：請將 <code>PRESENCE INTENT</code>、<code>SERVER MEMBERS INTENT</code>、<code>MESSAGE CONTENT INTENT</code> 全部勾選開啟。</li>
+          <li data-i18n="step2Point2"><strong>邀請機器人</strong>：OAuth2 範圍勾選 <code>bot</code>，權限給予 <code>Administrator</code> 或管理頻道/身分組/暱稱等權限。</li>
+          <li data-i18n="step2Point3"><strong>身分組順序</strong>：在 Discord 伺服器身分組清單中，務必將<strong>機器人的身分組拖曳至「已驗證」身分組之上</strong>。</li>
         </ol>
       </div>
 
@@ -880,11 +1166,11 @@
         </div>
         <p data-i18n="step3Desc">將玩家作答與審核狀態即時非同步同步至 Google 試算表：</p>
         <ol>
-          <li data-i18n="step3Point1">建立一份新的 Google 試算表，點選頂部選單 擴充功能 > Apps Script。</li>
-          <li data-i18n="step3Point2">將專案中的 Code.gs 原始碼貼入編輯器並儲存。</li>
-          <li data-i18n="step3Point3">點擊右上角 部署 > 新增部署作業。</li>
-          <li data-i18n="step3Point4">類型選擇 網頁應用程式 (Web App)，存取權限設為 所有人 (Anyone)。</li>
-          <li data-i18n="step3Point5">複製產生的網頁應用程式網址，填入「API 金鑰與環境變數」中的 GAS_WEBHOOK_URL 欄位。</li>
+          <li data-i18n="step3Point1">建立一份新的 Google 試算表，點選頂部選單 <strong>擴充功能 > Apps Script</strong>。</li>
+          <li data-i18n="step3Point2">將專案中的 <code>Code.gs</code> 原始碼貼入編輯器並儲存。</li>
+          <li data-i18n="step3Point3">點擊右上角 <strong>部署 > 新增部署作業</strong>。</li>
+          <li data-i18n="step3Point4">類型選擇 <strong>網頁應用程式 (Web App)</strong>，存取權限設為 <strong>所有人 (Anyone)</strong>。</li>
+          <li data-i18n="step3Point5">複製產生的網頁應用程式網址，填入「API 金鑰與環境變數」中的 <code>GAS_WEBHOOK_URL</code> 欄位。</li>
         </ol>
       </div>
 
@@ -895,9 +1181,9 @@
         </div>
         <p data-i18n="step4Desc">讓機器人能遠端發送指令寫入伺服器白名單：</p>
         <ol>
-          <li data-i18n="step4Point1">取得 API Key：登入 MCSManager 面板，前往 使用者管理 複製管理員 API Key。</li>
-          <li data-i18n="step4Point2">取得實例 UUID 與 Daemon ID：進入伺服器實例終端介面，在網址列或設定中找到 uuid 與 daemonId。</li>
-          <li data-i18n="step4Point3">填入設定後台：將面板網址與 API Key 寫入「API 金鑰與環境變數」，並在「伺服器與節點設定」中直接輸入實例 UUID 與節點 ID。</li>
+          <li data-i18n="step4Point1"><strong>取得 API Key</strong>：登入 MCSManager 面板，前往 <strong>使用者管理</strong> 複製管理員 API Key。</li>
+          <li data-i18n="step4Point2"><strong>取得實例 UUID 與 Daemon ID</strong>：進入伺服器實例終端介面，在網址列或設定中找到 <code>uuid</code> 與 <code>daemonId</code>。</li>
+          <li data-i18n="step4Point3"><strong>填入設定後台</strong>：將面板網址與 API Key 寫入「API 金鑰與環境變數」，並在「伺服器與節點設定」中直接輸入實例 UUID 與節點 ID。</li>
         </ol>
       </div>
 
@@ -908,11 +1194,22 @@
         </div>
         <p data-i18n="step5Desc">系統如何處理 Java 與基岩版玩家：</p>
         <ul>
-          <li data-i18n="step5Point1">雙端互通模式：申請時機器人自動提供 Java 與基岩版選擇按鈕，玩家輸入原始 ID 即可，系統後端自動處理前綴補綴與指令派發。</li>
-          <li data-i18n="step5Point2">多節點精準路由：審核通過時，Java 玩家僅寫入設定為 ALL 與 JAVA_ONLY 的實例；基岩版玩家僅寫入 ALL 與 BEDROCK_ONLY 的實例。</li>
+          <li data-i18n="step5Point1"><strong>雙端互通模式</strong>：申請時機器人自動提供 Java 與基岩版選擇按鈕，玩家輸入原始 ID 即可，系統後端自動處理前綴補綴與指令派發。</li>
+          <li data-i18n="step5Point2"><strong>多節點精準路由</strong>：審核通過時，Java 玩家僅寫入設定為 ALL 與 JAVA_ONLY 的實例；基岩版玩家僅寫入 ALL 與 BEDROCK_ONLY 的實例。</li>
         </ul>
       </div>
     </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a onclick="openModal('contactModal')" data-i18n="footerContact">聯絡我們</a>
+      <a href="https://bybaoge.com/" target="_blank" rel="noopener noreferrer" data-i18n="footerPortal">BaoGe 官方入口</a>
+      <a href="https://github.com/baooooge/mc-whitelist-bot" target="_blank" rel="noopener noreferrer" data-i18n="footerGithub">GitHub 專案</a>
+    </div>
+    <div class="footer-author" data-i18n="footerAuthor">Designed & Developed by BaoGe</div>
+    <div class="footer-copyright">© 2026 BaoGe. All rights reserved.</div>
+  </footer>
   </div>
 
   <div id="toastMsg" class="toast-msg">
@@ -920,12 +1217,50 @@
     <span id="toastText">設定已儲存成功！</span>
   </div>
 
-  <footer class="footer">
-    <div class="footer-links">
-      <a href="https://github.com/baooooge/mc-whitelist-bot" target="_blank" data-i18n="footerGithub">GitHub Project</a>
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-content">
+      <h3 data-i18n="modalTitle">聯絡我們</h3>
+      <p data-i18n="modalDesc1">若有任何系統整合、商業合作或白名單機器人疑問，歡迎隨時與我聯繫。</p>
+      <p><span data-i18n="modalEmailLabel">官方電子信箱：</span><strong>hello@bybaoge.com</strong></p>
+      <button class="modal-close-btn" onclick="closeModal('contactModal')" data-i18n="modalClose">關閉視窗</button>
     </div>
-    <div class="footer-copyright">MIT License - Open Source Community</div>
-  </footer>
+  </div>
+
+  <div class="modal-overlay" id="accountModal">
+    <div class="modal-content">
+      <h3 data-i18n="accountModalTitle">變更管理員帳號與密碼</h3>
+      <form id="accountForm" class="auth-form" onsubmit="handleAccountSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" data-i18n="authCurrentPasswordLabel">目前密碼</label>
+          <div class="input-password-wrap">
+            <input type="password" id="accCurrentPassword" class="form-input" autocomplete="current-password" required>
+            <button type="button" class="btn-toggle-eye" onclick="toggleVisibility('accCurrentPassword')"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="authUsernameLabel">管理員帳號</label>
+          <input type="text" id="accNewUsername" class="form-input" autocomplete="username" required minlength="2" maxlength="32">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="authNewPasswordLabel">新密碼（至少 6 字元）</label>
+          <div class="input-password-wrap">
+            <input type="password" id="accNewPassword" class="form-input" autocomplete="new-password" required minlength="6" maxlength="128">
+            <button type="button" class="btn-toggle-eye" onclick="toggleVisibility('accNewPassword')"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="authConfirmPasswordLabel">確認密碼</label>
+          <div class="input-password-wrap">
+            <input type="password" id="accConfirmPassword" class="form-input" autocomplete="new-password" required minlength="6" maxlength="128">
+            <button type="button" class="btn-toggle-eye" onclick="toggleVisibility('accConfirmPassword')"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div id="accountError" class="auth-error"></div>
+        <button type="submit" class="btn-save btn-auth-submit" data-i18n="accountSaveBtn">更新帳號密碼</button>
+      </form>
+      <button class="modal-close-btn" onclick="closeModal('accountModal')" data-i18n="modalClose">關閉視窗</button>
+    </div>
+  </div>
 
   <script>
     const i18n = {
@@ -952,6 +1287,46 @@
         verifiedRoleHelp: "審核通過後自動發放給玩家的身分組 ID",
         portLabel: "本地 Web 面板 Port",
         portHelp: "本控制台運行的端口（預設 3000）",
+        hostLabel: "監聽位址 (HOST)",
+        hostHelp: "預設僅限本機 127.0.0.1；若設為 0.0.0.0 也可透過帳號密碼保護存取",
+        setupTitle: "建立管理員帳號",
+        setupDesc: "首次連線請設定控制台的管理員帳號與密碼（密碼至少 6 個字元），未來登入皆需使用此組帳密。",
+        setupSubmit: "建立帳號並進入控制台",
+        loginTitle: "管理員登入",
+        loginDesc: "請輸入控制台管理員帳號與密碼以檢視或修改設定。",
+        loginSubmit: "登入控制台",
+        authUsernameLabel: "管理員帳號",
+        authPasswordLabel: "密碼",
+        authConfirmPasswordLabel: "確認密碼",
+        authCurrentPasswordLabel: "目前密碼",
+        authNewPasswordLabel: "新密碼（至少 6 字元）",
+        accountModalTitle: "變更管理員帳號與密碼",
+        accountSaveBtn: "更新帳號密碼",
+        toastSetupSuccess: "管理員帳號建立成功！",
+        toastLoginSuccess: "歡迎回來！",
+        toastLogoutSuccess: "已登出控制台。",
+        toastAccountUpdated: "帳號與密碼已更新！",
+        errPasswordMismatch: "兩次輸入的密碼不一致。",
+        errPasswordShort: "密碼長度至少須為 6 個字元。",
+        syncHeadersBtn: "同步試算表欄位",
+        botOnlineText: "在線",
+        botOfflineText: "未連線 (請檢查 Token)",
+        toastSyncSuccess: "試算表表頭欄位已同步！",
+        toastSyncFailed: "表頭同步失敗：",
+        toastDeploySuccess: "申請面板已成功發布至頻道 #",
+        toastDeployFailed: "發布失敗：",
+        toastMaxQuestions: "最多只能設定 20 題自訂問題（受 Discord 卡片上限限制）。",
+        toastLoginFailed: "設定已儲存，但 Discord Bot 登入失敗：",
+        toastPortRestart: "設定已儲存，Port 或 HOST 變更需重啟程式後生效。",
+        instNamePlaceholder: "伺服器名稱（如：生存服）",
+        instUuidPlaceholder: "實例 UUID (Instance UUID)",
+        instDaemonPlaceholder: "節點 ID (Daemon ID，本機可留空)",
+        targetAllLabel: "ALL (全版本派發)",
+        targetJavaLabel: "Java Only (僅 Java)",
+        targetBedrockLabel: "Bedrock Only (僅基岩版)",
+        qIdPlaceholder: "題目識別碼",
+        qTextPlaceholder: "題目文字內容",
+        deleteTitle: "刪除",
         integrationsHeader: "MCSManager 面板與 Google Apps Script",
         mcsmUrlLabel: "MCSManager 面板網址 (URL)",
         mcsmUrlHelp: "MCSManager 主面板存取位址（含 Port，結尾不帶斜線）",
@@ -1008,7 +1383,14 @@
         step5Desc: "系統如何處理 Java 與基岩版玩家：",
         step5Point1: "雙端互通模式：申請時機器人自動提供 Java 與基岩版選擇按鈕，玩家輸入原始 ID 即可，系統後端自動處理前綴補綴與指令派發。",
         step5Point2: "多節點精準路由：審核通過時，Java 玩家僅寫入設定為 ALL 與 JAVA_ONLY 的實例；基岩版玩家僅寫入 ALL 與 BEDROCK_ONLY 的實例。",
-        footerGithub: "GitHub 專案"
+        footerContact: "聯絡我們",
+        footerPortal: "BaoGe 官方入口",
+        footerGithub: "GitHub 專案",
+        footerAuthor: "Designed & Developed by BaoGe",
+        modalTitle: "聯絡我們",
+        modalDesc1: "若有任何系統整合、商業合作或白名單機器人疑問，歡迎隨時與我聯繫。",
+        modalEmailLabel: "官方電子信箱：",
+        modalClose: "關閉視窗"
       },
       "zh-CN": {
         saveBtn: "保存设置",
@@ -1033,6 +1415,46 @@
         verifiedRoleHelp: "审核通过后自动发放给玩家的身份组 ID",
         portLabel: "本地 Web 面板 Port",
         portHelp: "本控制台运行的端口（默认 3000）",
+        hostLabel: "监听地址 (HOST)",
+        hostHelp: "默认仅限本机 127.0.0.1；若设为 0.0.0.0 也可通过账号密码保护访问",
+        setupTitle: "创建管理员账号",
+        setupDesc: "首次连接请设置控制台的管理员账号与密码（密码至少 6 个字符），今后登录均需使用此组凭据。",
+        setupSubmit: "创建账号并进入控制台",
+        loginTitle: "管理员登录",
+        loginDesc: "请输入控制台管理员账号与密码以查看或修改设置。",
+        loginSubmit: "登录控制台",
+        authUsernameLabel: "管理员账号",
+        authPasswordLabel: "密码",
+        authConfirmPasswordLabel: "确认密码",
+        authCurrentPasswordLabel: "当前密码",
+        authNewPasswordLabel: "新密码（至少 6 位）",
+        accountModalTitle: "修改管理员账号与密码",
+        accountSaveBtn: "更新账号密码",
+        toastSetupSuccess: "管理员账号创建成功！",
+        toastLoginSuccess: "欢迎回来！",
+        toastLogoutSuccess: "已退出控制台。",
+        toastAccountUpdated: "账号与密码已更新！",
+        errPasswordMismatch: "两次输入的密码不一致。",
+        errPasswordShort: "密码长度至少需要 6 个字符。",
+        syncHeadersBtn: "同步表格表头",
+        botOnlineText: "在线",
+        botOfflineText: "未连接 (请检查 Token)",
+        toastSyncSuccess: "表格表头字段已同步！",
+        toastSyncFailed: "表头同步失败：",
+        toastDeploySuccess: "申请面板已成功发布至频道 #",
+        toastDeployFailed: "发布失败：",
+        toastMaxQuestions: "最多只能设置 20 题自定义问题（受 Discord 卡片上限限制）。",
+        toastLoginFailed: "设置已保存，但 Discord Bot 登录失败：",
+        toastPortRestart: "设置已保存，Port 或 HOST 变更需重启程序后生效。",
+        instNamePlaceholder: "服务器名称（如：生存服）",
+        instUuidPlaceholder: "实例 UUID (Instance UUID)",
+        instDaemonPlaceholder: "节点 ID (Daemon ID，本机可留空)",
+        targetAllLabel: "ALL (全版本派发)",
+        targetJavaLabel: "Java Only (仅 Java)",
+        targetBedrockLabel: "Bedrock Only (仅基岩版)",
+        qIdPlaceholder: "题目识别码",
+        qTextPlaceholder: "题目文字内容",
+        deleteTitle: "删除",
         integrationsHeader: "MCSManager 面板与 Google Apps Script",
         mcsmUrlLabel: "MCSManager 面板网址 (URL)",
         mcsmUrlHelp: "MCSManager 主面板访问地址（含 Port，结尾不带斜杠）",
@@ -1089,7 +1511,14 @@
         step5Desc: "系统如何处理 Java 与基岩版玩家：",
         step5Point1: "双端互通模式：申请时机器人自动提供 Java 与基岩版选择按钮，玩家输入原始 ID 即可，系统后端自动处理前缀补缀与指令派发。",
         step5Point2: "多节点精准路由：审核通过时，Java 玩家仅写入设置为 ALL 与 JAVA_ONLY 的实例；基岩版玩家仅写入 ALL 与 BEDROCK_ONLY 的实例。",
-        footerGithub: "GitHub 项目"
+        footerContact: "联系我们",
+        footerPortal: "BaoGe 官方入口",
+        footerGithub: "GitHub 项目",
+        footerAuthor: "Designed & Developed by BaoGe",
+        modalTitle: "联系我们",
+        modalDesc1: "若有任何系统整合、商业合作或白名单机器人疑问，欢迎随时与我联系。",
+        modalEmailLabel: "官方电子邮箱：",
+        modalClose: "关闭窗口"
       },
       "en": {
         saveBtn: "Save Config",
@@ -1114,6 +1543,46 @@
         verifiedRoleHelp: "Role given upon approval",
         portLabel: "Web Dashboard Port",
         portHelp: "Local dashboard port (default 3000)",
+        hostLabel: "Bind Host (HOST)",
+        hostHelp: "Defaults to 127.0.0.1 (localhost only); protected by your admin account when set to 0.0.0.0.",
+        setupTitle: "Create Admin Account",
+        setupDesc: "First-time setup: create a username and password (min 6 characters) to protect this control center.",
+        setupSubmit: "Create Account & Continue",
+        loginTitle: "Admin Sign In",
+        loginDesc: "Enter your administrator username and password to manage settings.",
+        loginSubmit: "Sign In",
+        authUsernameLabel: "Username",
+        authPasswordLabel: "Password",
+        authConfirmPasswordLabel: "Confirm Password",
+        authCurrentPasswordLabel: "Current Password",
+        authNewPasswordLabel: "New Password (min 6 chars)",
+        accountModalTitle: "Change Admin Account",
+        accountSaveBtn: "Update Credentials",
+        toastSetupSuccess: "Admin account created!",
+        toastLoginSuccess: "Signed in successfully!",
+        toastLogoutSuccess: "Signed out.",
+        toastAccountUpdated: "Account credentials updated!",
+        errPasswordMismatch: "Passwords do not match.",
+        errPasswordShort: "Password must be at least 6 characters.",
+        syncHeadersBtn: "Sync Sheet Headers",
+        botOnlineText: "Online",
+        botOfflineText: "Offline (Check Token)",
+        toastSyncSuccess: "Google Sheet headers synced!",
+        toastSyncFailed: "Header sync failed: ",
+        toastDeploySuccess: "Apply panel posted to #",
+        toastDeployFailed: "Deploy failed: ",
+        toastMaxQuestions: "Maximum 20 custom questions allowed (Discord embed limit).",
+        toastLoginFailed: "Settings saved, but Discord login failed: ",
+        toastPortRestart: "Settings saved. Restart the process for the new Port/HOST to take effect.",
+        instNamePlaceholder: "Server Name (e.g. Survival)",
+        instUuidPlaceholder: "Instance UUID",
+        instDaemonPlaceholder: "Daemon ID (optional for local)",
+        targetAllLabel: "ALL (All Editions)",
+        targetJavaLabel: "Java Only",
+        targetBedrockLabel: "Bedrock Only",
+        qIdPlaceholder: "Question ID",
+        qTextPlaceholder: "Question prompt text",
+        deleteTitle: "Delete",
         integrationsHeader: "MCSManager & Google Apps Script",
         mcsmUrlLabel: "MCSManager Panel URL",
         mcsmUrlHelp: "MCSManager host with port (no trailing slash)",
@@ -1170,7 +1639,14 @@
         step5Desc: "How the system manages Java vs Bedrock players:",
         step5Point1: "Crossplay Mode: The bot prompts players to choose Java or Bedrock with buttons; prefix formatting is handled automatically on backend.",
         step5Point2: "Multi-Node Dispatch: Java players route only to ALL and JAVA_ONLY instances; Bedrock players route to ALL and BEDROCK_ONLY instances.",
-        footerGithub: "GitHub Project"
+        footerContact: "Contact Us",
+        footerPortal: "BaoGe Portal",
+        footerGithub: "GitHub Project",
+        footerAuthor: "Designed & Developed by BaoGe",
+        modalTitle: "Contact Us",
+        modalDesc1: "For business inquiries, system integration, or bot questions, feel free to contact me.",
+        modalEmailLabel: "Official Email: ",
+        modalClose: "Close"
       },
       "ja": {
         saveBtn: "設定を保存",
@@ -1195,6 +1671,46 @@
         verifiedRoleHelp: "承認完了時に自動付与されるロール ID",
         portLabel: "Web管理パネル ポート",
         portHelp: "管理パネルの起動ポート（デフォルト 3000）",
+        hostLabel: "リッスンアドレス (HOST)",
+        hostHelp: "既定は 127.0.0.1。0.0.0.0 に設定しても管理者アカウントで保護されます",
+        setupTitle: "管理者アカウントの作成",
+        setupDesc: "初回アクセス設定：管理画面を保護するユーザー名とパスワード（6文字以上）を作成してください。",
+        setupSubmit: "アカウントを作成して開始",
+        loginTitle: "管理者ログイン",
+        loginDesc: "設定を表示・編集するには管理者アカウントでログインしてください。",
+        loginSubmit: "ログイン",
+        authUsernameLabel: "ユーザー名",
+        authPasswordLabel: "パスワード",
+        authConfirmPasswordLabel: "パスワード（確認）",
+        authCurrentPasswordLabel: "現在のパスワード",
+        authNewPasswordLabel: "新しいパスワード（6文字以上）",
+        accountModalTitle: "管理者アカウントの変更",
+        accountSaveBtn: "アカウント情報を更新",
+        toastSetupSuccess: "管理者アカウントを作成しました！",
+        toastLoginSuccess: "ログインしました！",
+        toastLogoutSuccess: "ログアウトしました。",
+        toastAccountUpdated: "アカウント情報を更新しました！",
+        errPasswordMismatch: "パスワードが一致しません。",
+        errPasswordShort: "パスワードは6文字以上にしてください。",
+        syncHeadersBtn: "シート見出しを同期",
+        botOnlineText: "オンライン",
+        botOfflineText: "オフライン (Token を確認)",
+        toastSyncSuccess: "スプレッドシートの見出しを同期しました！",
+        toastSyncFailed: "見出しの同期に失敗しました：",
+        toastDeploySuccess: "申請パネルを投稿しました：#",
+        toastDeployFailed: "発行失敗：",
+        toastMaxQuestions: "カスタム設問は最大 20 問までです（Discord の制限）。",
+        toastLoginFailed: "設定を保存しましたが、Discord へのログインに失敗しました：",
+        toastPortRestart: "設定を保存しました。Port / HOST 変更の反映には再起動が必要です。",
+        instNamePlaceholder: "サーバー名（例：サバイバル）",
+        instUuidPlaceholder: "インスタンス UUID",
+        instDaemonPlaceholder: "Daemon ID（ローカルは空欄可）",
+        targetAllLabel: "ALL (全エディション)",
+        targetJavaLabel: "Java Only (Java版のみ)",
+        targetBedrockLabel: "Bedrock Only (統合版のみ)",
+        qIdPlaceholder: "設問 ID",
+        qTextPlaceholder: "設問テキスト",
+        deleteTitle: "削除",
         integrationsHeader: "MCSManager と Google Apps Script",
         mcsmUrlLabel: "MCSManager URL",
         mcsmUrlHelp: "MCSManager のアクセスURL（ポート含む・末尾スラッシュなし）",
@@ -1251,13 +1767,30 @@
         step5Desc: "Java 版と統合版プレイヤーの処理方法：",
         step5Point1: "クロスプレイモード：申請時にボタンでバージョンを選択。プレイヤーはプレフィックスを意識せず入力可能。",
         step5Point2: "マルチノード送信：Java プレイヤーは ALL / JAVA_ONLY へ、統合版プレイヤーは ALL / BEDROCK_ONLY へ自動送信。",
-        footerGithub: "GitHub プロジェクト"
+        footerContact: "お問い合わせ",
+        footerPortal: "BaoGe 公式ポータル",
+        footerGithub: "GitHub プロジェクト",
+        footerAuthor: "Designed & Developed by BaoGe",
+        modalTitle: "お問い合わせ",
+        modalDesc1: "システムの導入、ビジネス連携、ご不明な点についてはお気軽にご連絡ください。",
+        modalEmailLabel: "公式メールアドレス：",
+        modalClose: "閉じる"
       }
     };
+
+    const MAX_FOLLOWUP_QUESTIONS = 20;
+    const ENV_KEYS = [
+      'DISCORD_TOKEN', 'CLIENT_ID', 'GUILD_ID', 'APPLY_PANEL_CHANNEL_ID',
+      'ADMIN_REVIEW_CHANNEL_ID', 'CATEGORY_ID', 'VERIFIED_ROLE_ID', 'PORT',
+      'HOST', 'MCSM_URL', 'MCSM_API_KEY', 'GAS_WEBHOOK_URL'
+    ];
 
     let currentLang = "zh-TW";
     let currentConfig = {};
     let currentEnv = {};
+    let currentUsername = "";
+    let lastBotState = { botOnline: false, botTag: null };
+    let toastTimer = null;
 
     function toggleVisibility(inputId) {
       const el = document.getElementById(inputId);
@@ -1292,8 +1825,11 @@
     }
 
     function updateThemeIcon(theme) {
+      const iconClass = theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
       const icon = document.getElementById('themeIcon');
-      icon.className = theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+      const authIcon = document.getElementById('authThemeIcon');
+      if (icon) icon.className = iconClass;
+      if (authIcon) authIcon.className = iconClass;
     }
 
     function toggleTheme() {
@@ -1313,29 +1849,256 @@
     }
 
     function updateHexText(hex) {
-      document.getElementById('colorHexText').innerText = hex.toUpperCase();
+      document.getElementById('colorHexText').textContent = String(hex || '#F8FAFC').toUpperCase();
     }
 
     function showToast(text, isSuccess = true) {
       const toast = document.getElementById('toastMsg');
       const toastText = document.getElementById('toastText');
       const toastIcon = document.getElementById('toastIcon');
-      toastText.innerText = text;
+      toastText.textContent = text;
       toastIcon.style.color = isSuccess ? 'var(--success)' : 'var(--danger)';
       toastIcon.className = isSuccess ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3500);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+        toastTimer = null;
+      }, 3800);
+    }
+
+    function showInlineError(elId, message) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (message) {
+        el.textContent = message;
+        el.classList.add('show');
+      } else {
+        el.textContent = '';
+        el.classList.remove('show');
+      }
+    }
+
+    function updateBotStatusBadge(botOnline, botTag) {
+      lastBotState = { botOnline: Boolean(botOnline), botTag: botTag || null };
+      const statusDot = document.getElementById('statusDot');
+      const statusText = document.getElementById('botStatusText');
+      const dict = i18n[currentLang] || i18n['zh-TW'];
+      if (lastBotState.botOnline) {
+        statusDot.className = 'status-dot online';
+        statusText.textContent = `${dict.botOnlineText} (${lastBotState.botTag})`;
+      } else {
+        statusDot.className = 'status-dot';
+        statusText.textContent = dict.botOfflineText;
+      }
     }
 
     function changeLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem('lang', lang);
+      currentLang = i18n[lang] ? lang : 'zh-TW';
+      localStorage.setItem('lang', currentLang);
+      const navSelect = document.getElementById('langSelect');
+      const authSelect = document.getElementById('authLangSelect');
+      if (navSelect) navSelect.value = currentLang;
+      if (authSelect) authSelect.value = currentLang;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (i18n[lang] && i18n[lang][key]) {
-          el.innerText = i18n[lang][key];
+        if (i18n[currentLang] && i18n[currentLang][key]) {
+          el.textContent = i18n[currentLang][key];
         }
       });
+      updateBotStatusBadge(lastBotState.botOnline, lastBotState.botTag);
+      if (document.getElementById('instanceContainer').children.length > 0) {
+        renderInstances(getInstancesFromDOM());
+      }
+      if (document.getElementById('questionContainer').children.length > 0) {
+        renderQuestions(getQuestionsFromDOM());
+      }
+    }
+
+    function showAuthGate(mode) {
+      document.getElementById('appShell').classList.remove('active');
+      document.getElementById('authGate').classList.add('active');
+      const setupForm = document.getElementById('setupForm');
+      const loginForm = document.getElementById('loginForm');
+      showInlineError('setupError', '');
+      showInlineError('loginError', '');
+      if (mode === 'setup') {
+        setupForm.style.display = 'flex';
+        loginForm.style.display = 'none';
+      } else {
+        setupForm.style.display = 'none';
+        loginForm.style.display = 'flex';
+      }
+    }
+
+    function showAppShell(username) {
+      currentUsername = username || 'admin';
+      const navUserEl = document.getElementById('navUsername');
+      if (navUserEl) navUserEl.textContent = currentUsername;
+      document.getElementById('authGate').classList.remove('active');
+      document.getElementById('appShell').classList.add('active');
+    }
+
+    async function initApp() {
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      updateThemeIcon(savedTheme);
+      const savedLang = localStorage.getItem('lang') || 'zh-TW';
+      changeLanguage(savedLang);
+
+      try {
+        const res = await fetch('/api/auth/status');
+        const status = await res.json();
+        if (status.needsSetup) {
+          showAuthGate('setup');
+          return;
+        }
+        if (!status.authenticated) {
+          showAuthGate('login');
+          return;
+        }
+        showAppShell(status.username);
+        await loadConfig();
+      } catch (err) {
+        console.error('[Auth Init Error]', err);
+        showAuthGate('login');
+      }
+    }
+
+    async function handleSetupSubmit(event) {
+      event.preventDefault();
+      const dict = i18n[currentLang] || i18n['zh-TW'];
+      showInlineError('setupError', '');
+
+      const username = document.getElementById('setupUsername').value.trim();
+      const password = document.getElementById('setupPassword').value;
+      const confirmPassword = document.getElementById('setupConfirmPassword').value;
+
+      if (password.length < 6) {
+        showInlineError('setupError', dict.errPasswordShort);
+        return;
+      }
+      if (password !== confirmPassword) {
+        showInlineError('setupError', dict.errPasswordMismatch);
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/auth/setup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password, confirmPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showInlineError('setupError', data.message || dict.toastFailed);
+          return;
+        }
+        document.getElementById('setupForm').reset();
+        showAppShell(data.username);
+        showToast(dict.toastSetupSuccess, true);
+        await loadConfig();
+      } catch (err) {
+        showInlineError('setupError', err.message);
+      }
+    }
+
+    async function handleLoginSubmit(event) {
+      event.preventDefault();
+      const dict = i18n[currentLang] || i18n['zh-TW'];
+      showInlineError('loginError', '');
+
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (data.code === 'SETUP_REQUIRED') {
+            showAuthGate('setup');
+            return;
+          }
+          showInlineError('loginError', data.message || dict.toastFailed);
+          return;
+        }
+        document.getElementById('loginForm').reset();
+        showAppShell(data.username);
+        showToast(dict.toastLoginSuccess, true);
+        await loadConfig();
+      } catch (err) {
+        showInlineError('loginError', err.message);
+      }
+    }
+
+    async function logoutNow() {
+      const dict = i18n[currentLang] || i18n['zh-TW'];
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+      } catch {
+        // ignore network errors on logout
+      }
+      showToast(dict.toastLogoutSuccess, true);
+      showAuthGate('login');
+    }
+
+    function openAccountModal() {
+      document.getElementById('accountForm').reset();
+      document.getElementById('accNewUsername').value = currentUsername || '';
+      showInlineError('accountError', '');
+      openModal('accountModal');
+    }
+
+    async function handleAccountSubmit(event) {
+      event.preventDefault();
+      const dict = i18n[currentLang] || i18n['zh-TW'];
+      showInlineError('accountError', '');
+
+      const currentPassword = document.getElementById('accCurrentPassword').value;
+      const newUsername = document.getElementById('accNewUsername').value.trim();
+      const newPassword = document.getElementById('accNewPassword').value;
+      const confirmPassword = document.getElementById('accConfirmPassword').value;
+
+      if (newPassword.length < 6) {
+        showInlineError('accountError', dict.errPasswordShort);
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        showInlineError('accountError', dict.errPasswordMismatch);
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/auth/change-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ currentPassword, newUsername, newPassword, confirmPassword })
+        });
+        if (res.status === 401) {
+          const data401 = await res.json().catch(() => ({}));
+          if (data401.code === 'UNAUTHORIZED' || data401.code === 'SETUP_REQUIRED') {
+            closeModal('accountModal');
+            await initApp();
+            return;
+          }
+          showInlineError('accountError', data401.message || dict.toastFailed);
+          return;
+        }
+        const data = await res.json();
+        if (!res.ok) {
+          showInlineError('accountError', data.message || dict.toastFailed);
+          return;
+        }
+        currentUsername = data.username;
+        document.getElementById('navUsername').textContent = currentUsername;
+        closeModal('accountModal');
+        showToast(dict.toastAccountUpdated, true);
+      } catch (err) {
+        showInlineError('accountError', err.message);
+      }
     }
 
     async function loadConfig() {
@@ -1347,38 +2110,38 @@
 
       try {
         const res = await fetch('/api/settings');
+        if (res.status === 401) {
+          await initApp();
+          return;
+        }
         const data = await res.json();
         currentConfig = data.config || {};
         currentEnv = data.env || {};
-
-        const statusDot = document.getElementById('statusDot');
-        const statusText = document.getElementById('botStatusText');
-        if (data.botOnline) {
-          statusDot.className = 'status-dot online';
-          statusText.innerText = `在線 (${data.botTag})`;
-        } else {
-          statusDot.className = 'status-dot';
-          statusText.innerText = '未連線 (請檢查 Token)';
+        if (data.username) {
+          currentUsername = data.username;
+          document.getElementById('navUsername').textContent = currentUsername;
         }
 
-        const envKeys = [
-          'DISCORD_TOKEN', 'CLIENT_ID', 'GUILD_ID', 'APPLY_PANEL_CHANNEL_ID',
-          'ADMIN_REVIEW_CHANNEL_ID', 'CATEGORY_ID', 'VERIFIED_ROLE_ID', 'PORT',
-          'MCSM_URL', 'MCSM_API_KEY', 'GAS_WEBHOOK_URL'
-        ];
-        envKeys.forEach(k => {
+        updateBotStatusBadge(data.botOnline, data.botTag);
+
+        ENV_KEYS.forEach(k => {
           const el = document.getElementById(`env_${k}`);
-          if (el) el.value = currentEnv[k] || '';
+          if (el) el.value = currentEnv[k] ?? '';
         });
 
         document.getElementById('serverName').value = currentConfig.serverName || '';
         document.getElementById('serverMode').value = currentConfig.serverMode || 'CROSSPLAY';
 
-        const colorVal = currentConfig.embedColor || '#5865F2';
+        const colorVal = /^#[0-9A-Fa-f]{6}$/.test(currentConfig.embedColor || '')
+          ? currentConfig.embedColor
+          : '#f8fafc';
         document.getElementById('embedColor').value = colorVal;
         updateHexText(colorVal);
 
-        document.getElementById('bedrockPrefix').value = currentConfig.bedrockPrefix || '.';
+        document.getElementById('bedrockPrefix').value =
+          currentConfig.bedrockPrefix === undefined || currentConfig.bedrockPrefix === null
+            ? '.'
+            : currentConfig.bedrockPrefix;
         document.getElementById('bedrockCommandTemplate').value = currentConfig.bedrockCommandTemplate || 'whitelist add {name}';
         document.getElementById('javaCommandTemplate').value = currentConfig.javaCommandTemplate || 'whitelist add {name}';
 
@@ -1392,32 +2155,73 @@
       }
     }
 
+    function createDeleteButton(onClick) {
+      const dict = i18n[currentLang] || i18n['zh-TW'];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-icon-danger';
+      btn.title = dict.deleteTitle || '刪除';
+      const icon = document.createElement('i');
+      icon.className = 'fas fa-trash-alt';
+      btn.appendChild(icon);
+      btn.addEventListener('click', onClick);
+      return btn;
+    }
+
     function renderInstances(instances) {
+      const dict = i18n[currentLang] || i18n['zh-TW'];
       const container = document.getElementById('instanceContainer');
       container.innerHTML = '';
       instances.forEach((inst, idx) => {
         const div = document.createElement('div');
         div.className = 'dynamic-item instance-grid';
-        div.innerHTML = `
-          <input type="text" class="form-input inst-name" value="${inst.name || ''}" placeholder="Server Name">
-          <input type="text" class="form-input inst-uuid" value="${inst.instanceUuid || ''}" placeholder="Instance UUID">
-          <input type="text" class="form-input inst-daemon" value="${inst.daemonId || ''}" placeholder="Daemon ID">
-          <select class="form-select-custom inst-target">
-            <option value="ALL" ${inst.target === 'ALL' ? 'selected' : ''}>ALL</option>
-            <option value="JAVA_ONLY" ${inst.target === 'JAVA_ONLY' ? 'selected' : ''}>Java Only</option>
-            <option value="BEDROCK_ONLY" ${inst.target === 'BEDROCK_ONLY' ? 'selected' : ''}>Bedrock Only</option>
-          </select>
-          <button class="btn-icon-danger" onclick="removeInstanceRow(${idx})" title="Delete">
-            <i class="fas fa-trash-alt"></i>
-          </button>
-        `;
+
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.className = 'form-input inst-name';
+        nameInput.placeholder = dict.instNamePlaceholder;
+        nameInput.value = inst.name || '';
+
+        const uuidInput = document.createElement('input');
+        uuidInput.type = 'text';
+        uuidInput.className = 'form-input inst-uuid';
+        uuidInput.placeholder = dict.instUuidPlaceholder;
+        uuidInput.value = inst.instanceUuid || '';
+
+        const daemonInput = document.createElement('input');
+        daemonInput.type = 'text';
+        daemonInput.className = 'form-input inst-daemon';
+        daemonInput.placeholder = dict.instDaemonPlaceholder;
+        daemonInput.value = inst.daemonId || '';
+
+        const targetSelect = document.createElement('select');
+        targetSelect.className = 'form-select-custom inst-target';
+        [
+          { value: 'ALL', label: dict.targetAllLabel },
+          { value: 'JAVA_ONLY', label: dict.targetJavaLabel },
+          { value: 'BEDROCK_ONLY', label: dict.targetBedrockLabel }
+        ].forEach(optDef => {
+          const opt = document.createElement('option');
+          opt.value = optDef.value;
+          opt.textContent = optDef.label;
+          if ((inst.target || 'ALL') === optDef.value) opt.selected = true;
+          targetSelect.appendChild(opt);
+        });
+
+        const delBtn = createDeleteButton(() => removeInstanceRow(idx));
+
+        div.appendChild(nameInput);
+        div.appendChild(uuidInput);
+        div.appendChild(daemonInput);
+        div.appendChild(targetSelect);
+        div.appendChild(delBtn);
         container.appendChild(div);
       });
     }
 
     function addInstanceRow() {
       const instances = getInstancesFromDOM();
-      instances.push({ name: 'New Server Node', instanceUuid: '', daemonId: '', target: 'ALL' });
+      instances.push({ name: '新伺服器節點', instanceUuid: '', daemonId: '', target: 'ALL' });
       renderInstances(instances);
     }
 
@@ -1442,26 +2246,43 @@
     }
 
     function renderQuestions(questions) {
+      const dict = i18n[currentLang] || i18n['zh-TW'];
       const container = document.getElementById('questionContainer');
       container.innerHTML = '';
-      const followups = questions.filter(q => q.id !== 'mcId');
+      const followups = questions.filter(q => q && q.id !== 'mcId');
       followups.forEach((q, idx) => {
         const div = document.createElement('div');
         div.className = 'dynamic-item question-grid';
-        div.innerHTML = `
-          <input type="text" class="form-input q-id" value="${q.id}" placeholder="Question ID">
-          <input type="text" class="form-input q-text" value="${q.text}" placeholder="Question Text">
-          <button class="btn-icon-danger" onclick="removeQuestionRow(${idx})" title="Delete">
-            <i class="fas fa-trash-alt"></i>
-          </button>
-        `;
+
+        const idInput = document.createElement('input');
+        idInput.type = 'text';
+        idInput.className = 'form-input q-id';
+        idInput.placeholder = dict.qIdPlaceholder;
+        idInput.value = q.id || '';
+
+        const textInput = document.createElement('input');
+        textInput.type = 'text';
+        textInput.className = 'form-input q-text';
+        textInput.placeholder = dict.qTextPlaceholder;
+        textInput.value = q.text || '';
+
+        const delBtn = createDeleteButton(() => removeQuestionRow(idx));
+
+        div.appendChild(idInput);
+        div.appendChild(textInput);
+        div.appendChild(delBtn);
         container.appendChild(div);
       });
     }
 
     function addQuestionRow() {
       const questions = getQuestionsFromDOM();
-      questions.push({ id: `q_${Date.now()}`, text: 'New Question Prompt:' });
+      if (questions.length >= MAX_FOLLOWUP_QUESTIONS) {
+        const dict = i18n[currentLang] || i18n['zh-TW'];
+        showToast(dict.toastMaxQuestions, false);
+        return;
+      }
+      questions.push({ id: `q_${Date.now()}`, text: '請輸入題目內容：' });
       renderQuestions(questions);
     }
 
@@ -1484,9 +2305,10 @@
     }
 
     async function saveConfig(autoDeploy = false) {
+      const dict = i18n[currentLang] || i18n['zh-TW'];
       const mode = document.getElementById('serverMode').value;
       const followups = getQuestionsFromDOM();
-      const allQuestions = [{ id: 'mcId', text: 'Minecraft ID' }, ...followups];
+      const allQuestions = [{ id: 'mcId', text: 'Minecraft 遊戲 ID' }, ...followups];
 
       const configPayload = {
         serverName: document.getElementById('serverName').value.trim(),
@@ -1502,12 +2324,7 @@
       };
 
       const envPayload = { ...currentEnv };
-      const envKeys = [
-        'DISCORD_TOKEN', 'CLIENT_ID', 'GUILD_ID', 'APPLY_PANEL_CHANNEL_ID',
-        'ADMIN_REVIEW_CHANNEL_ID', 'CATEGORY_ID', 'VERIFIED_ROLE_ID', 'PORT',
-        'MCSM_URL', 'MCSM_API_KEY', 'GAS_WEBHOOK_URL'
-      ];
-      envKeys.forEach(k => {
+      ENV_KEYS.forEach(k => {
         const el = document.getElementById(`env_${k}`);
         if (el) envPayload[k] = el.value.trim();
       });
@@ -1518,38 +2335,95 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ config: configPayload, env: envPayload, autoDeployPanel: autoDeploy })
         });
+        if (res.status === 401) {
+          await initApp();
+          return;
+        }
 
         const data = await res.json();
-        if (res.ok) {
-          let msg = i18n[currentLang].toastSaved;
+        if (!res.ok) {
+          showToast(data.message || dict.toastFailed, false);
+          return;
+        }
+
+        if (data.loginError) {
+          showToast(`${dict.toastLoginFailed}${data.loginError}`, false);
+        } else if (data.restartRequired || data.portChanged) {
+          showToast(dict.toastPortRestart, true);
+        } else {
+          let msg = dict.toastSaved;
           if (data.panelResult && data.panelResult.channelName) {
             msg += ` (#${data.panelResult.channelName})`;
           }
           showToast(msg, true);
-          loadConfig();
-        } else {
-          showToast(i18n[currentLang].toastFailed, false);
         }
+        await loadConfig();
       } catch (err) {
         showToast('Exception: ' + err.message, false);
       }
     }
 
     async function deployPanelNow() {
+      const dict = i18n[currentLang] || i18n['zh-TW'];
       try {
         const res = await fetch('/api/send-panel', { method: 'POST' });
+        if (res.status === 401) {
+          await initApp();
+          return;
+        }
         const data = await res.json();
         if (res.ok) {
-          showToast(`申請面板已成功發布至頻道 #${data.result.channelName}！`, true);
+          showToast(`${dict.toastDeploySuccess}${data.result.channelName}`, true);
         } else {
-          showToast(`發布失敗: ${data.message}`, false);
+          showToast(`${dict.toastDeployFailed}${data.message}`, false);
         }
       } catch (err) {
         showToast('Exception: ' + err.message, false);
       }
     }
 
-    window.onload = loadConfig;
+    async function syncHeadersNow() {
+      const dict = i18n[currentLang] || i18n['zh-TW'];
+      try {
+        const res = await fetch('/api/sync-headers', { method: 'POST' });
+        if (res.status === 401) {
+          await initApp();
+          return;
+        }
+        const data = await res.json();
+        if (res.ok) {
+          showToast(dict.toastSyncSuccess, true);
+        } else {
+          showToast(`${dict.toastSyncFailed}${data.message}`, false);
+        }
+      } catch (err) {
+        showToast('Exception: ' + err.message, false);
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('active');
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(el => {
+          el.classList.remove('active');
+        });
+      }
+    });
+
+    window.onload = initApp;
   </script>
 </body>
 </html>
